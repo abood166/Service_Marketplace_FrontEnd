@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>khamsat</title>
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/service.css">
+    <script defer src="js/services-data.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/service.js"></script>
+    <script defer src="js/cart.js"></script>
+    <script defer src="js/animations.js"></script>
+    <script defer src="https://kit.fontawesome.com/899b6cb38f.js" crossorigin="anonymous"></script>
+</head>
+<body id="home">
+    <!-- start nav-bar -->
+    <nav class="navbar navbar-brand">
+        <div class="container">
+            <div class="row hsoub-box">
+                <div id="menu-items">
+                <div class="col-ml icons">
+                    <ul class="left hsoub-menu hsoub-menu--is-minor">
+                        <li><a href="https://khamsat.com/notifications" aria-label="Notifications"><i class="fas fa-bell" aria-hidden="true"></i></a></li>
+                        <li><a href="https://khamsat.com/messenger?show=messages" aria-label="Messages"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
+                        <li><button id="cart-open" aria-label="Shopping cart" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 3h3l3 13h12l3-10H5"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span id="count" hidden></span></button></li>
+                        <li><a href="https://khamsat.com/search" aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></a></li>
+                    </ul>
+                </div>
+                <div class="col-mr col">
+                    <ul class="right">
+                        <li><a href="https://khamsat.com/messenger?show=orders">Incoming requests <i class="hsoub-menu-item-link-icon fa fa-truck"></i></a></li>
+                        <li><a href="https://khamsat.com/messenger?show=purchases">Purchases <i class="hsoub-menu-item-link-icon fa fa-folder-open"></i></a></li>
+                        <li><a href="index.html#categories">Categories <i class="hsoub-menu-item-link-icon fa fa-cubes"></i></a></li>
+                        <li><a href="https://khamsat.com/service/create">add service <i class="hsoub-menu-item-link-icon fa fa-plus"></i></a></li>
+                    </ul>
+                </div>
+                </div>
+                <a href="index.html#home" class="hsoub-logo"><img class="hsoub-logo-img hsoub--visible-h hsoub-desktop hsoub-tablet " alt="Khamsat" width="144" height="39" src="https://khamsat.hsoubcdn.com/assets/images/logo-73045c76e830509d4dbe03ea6172d22f047c708fed5435e93ffd47f80ee5ffa4.png"></a>
+                <label class="theme">
+                    <span aria-hidden="true"></span>
+                    <select id="theme" aria-label="Color theme">
+                        <option value="system">System</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                </label>
+                <button id="open-menu" aria-label="Open menu" aria-controls="menu" aria-expanded="false">☰</button>
+                <dialog id="menu" aria-labelledby="menu-title">
+                    <header><h2 id="menu-title">Menu</h2>
+                        <button id="close-menu" aria-label="Close menu" autofocus>×</button>
+                    </header>
+                </dialog>
+            </div>
+        </div>
+    </nav>
+    <!-- end navbar -->
+    <dialog id="cart" aria-labelledby="cart-title">
+        <header><h2 id="cart-title">Shopping cart</h2>
+            <button aria-label="Close cart" autofocus>&times;</button>
+        </header>
+        <p>Demo services only. No payment is required.</p>
+        <ul></ul>
+        <strong aria-live="polite"></strong>
+        <a href="index.html#business-services">Browse services</a>
+    </dialog>
+    <main class="container" id="details">
+        <noscript>Enable JavaScript to view this service.</noscript>
+    </main>
+    <section class="fives-community">
+        <div class="container">
+            <div class="row">
+                <div class="col left">
+                    <h3>Khamsat community</h3>
+                    <ul>
+                        <li><a href="https://khamsat.com/community/showcase">Business models I have implemented</a></li>
+                        <li><a href="https://khamsat.com/requests">Non-existent service requests</a></li>
+                        <li><a href="https://khamsat.com/community/stories">User experiences and stories</a></li>
+                        <li><a href="https://khamsat.com/community/general">General things about Khamsat</a></li>
+                    </ul>
+                    <div class="follow">
+                        <h3>Follow Khamsat</h3>
+                        <a aria-label="X (Twitter)" href="https://x.com/KhamsatDotCom"><i aria-hidden="true" class="fa fa-twitter"></i></a>
+                        <a aria-label="Facebook" href="https://www.facebook.com/KhamsatDotCom"><i aria-hidden="true" class="fa fa-facebook"></i></a>
+                    </div>
+                </div>
+                <div class="col center">
+                    <h3>Khamsat Blog</h3>
+                    <ul>
+                        <li><a href="https://blog.khamsat.com/preparing-training-packages/">How do you prepare a special training bag?</a></li>
+                        <li><a href="https://blog.khamsat.com/design-logos-learning/">In Steps: Learn to Design Logos Like a Pro</a></li>
+                        <li><a href="https://blog.khamsat.com/how-to-increase-productivity/">19 ways to help you increase your monthly income</a></li>
+                        <li><a href="https://blog.khamsat.com/financial-analysis/">Financial analysis: How do you know the financial.</a></li>
+                    </ul>
+                    <div class="payment">
+                        <h3>Payment methods</h3>
+                        <img alt="Accepted payment methods" loading="lazy" src="img/payments-1bd088dca6708fc60341975310a3615b029bd99d7e80e52fd31cbb2a3d995afd.png">
+                    </div>
+                </div>
+                <div class="col right">
+                    <h3>Khamsat website</h3>
+                    <ul>
+                        <li><a href="https://khamsat.com/about">About Khamsat</a></li>
+                        <li><a href="https://khamsat.com/how">How does the site work?</a></li>
+                        <li><a href="https://khamsat.com/faq">common questions</a></li>
+                        <li><a href="https://khamsat.com/guarantee">Find out how we guarantee your rights</a></li>
+                    </ul>
+                    <div class="get">
+                        <h3>Get help</h3>
+                        <ul>
+                            <li><a href="https://khamsat.com/support">Help Center</a></li>
+                            <li><a href="https://support.khamsat.com/conversations">talk to us</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end fives-community -->
+    <!-- start footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col left">
+                    <h4>© 2021 Hsoub . All rights reserved.</h4>
+                </div>
+                <div class="col right">
+                    <ul>
+                        <li><a href="https://blog.khamsat.com/affiliate-marketing-guide/">Affiliate Marketing Guide</a></li>
+                        <li><a href="https://khamsat.com/levels">levels</a></li>
+                        <li><a href="https://khamsat.com/privacy">Privacy Statement</a></li>
+                        <li><a href="https://khamsat.com/terms">Terms of use</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- end footer -->
+</body>
+</html>
+

@@ -1,0 +1,114 @@
+/* Shared cart drawer */
+#cart-open { position: relative; display: grid; place-items: center; }
+#count {
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: #78d455;
+    color: #121212;
+    border-radius: 16px;
+    font: bold 12px/18px Arial, sans-serif;
+    min-width: 18px;
+}
+#cart {
+    width: min(440px, 94vw);
+    background: var(--surface);
+    color: var(--ink);
+    padding: clamp(16px, 3vw, 28px);
+}
+#cart button { border: 0; background: transparent; min-height: 44px; }
+#cart header button { width: 44px; font-size: 28px; }
+#cart li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    border-bottom: 1px solid var(--line);
+    padding-block: 16px;
+}
+#cart li button { justify-self: start; }
+#cart strong { display: block; margin-block: 24px; font-size: 1.3rem; }
+#cart li button, #cart > a, .crumbs a, .offer strong, #feedback { color: var(--link); }
+#cart a:hover, #cart li button:hover, .crumbs a:hover { text-decoration: underline; }
+
+/* Service page */
+.crumbs { margin-block: 30px 16px; }
+#details h1 { text-align: left; margin-bottom: 10px; }
+.notice { margin-bottom: 24px; font-size: .95rem; }
+.detail-grid { display: grid; gap: 24px; align-items: start; }
+.preview {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 436 / 306;
+    background: var(--surface);
+    border: 1px solid var(--grid);
+    border-radius: 10px;
+}
+.preview::before {
+    content: '';
+    position: absolute;
+    inset: -22px;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-position: center;
+}
+.preview img {
+    position: absolute;
+    width: 95%;
+    max-height: 80%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 8px #0003);
+}
+.offer, .detail-grid article {
+    background: var(--surface);
+    padding: clamp(18px, 3vw, 32px);
+    border: 1px solid var(--line);
+}
+.detail-grid h2, .related h2 { font-size: 1.4rem; margin-bottom: 14px; }
+.detail-grid article h2:not(:first-child) { margin-top: 24px; }
+.detail-grid article ul { list-style: disc; padding-left: 20px; }
+.detail-grid article li::marker { color: var(--link); }
+.offer dl { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-block: 20px; }
+.offer dd { text-align: right; }
+.offer h3 { padding-top: 18px; border-top: 1px solid var(--line); }
+#add {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background: var(--link);
+    color: var(--surface);
+    font-weight: bold;
+}
+#feedback { min-height: 32px; font-size: .9rem; padding-top: 4px; }
+.listing a.col:hover h3 { color: var(--link); }
+@media (min-width: 768px) {
+    .detail-grid { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); }
+    .offer { grid-area: 1 / 2 / 3 / 3; }
+    .related { --columns: 3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .preview::before { animation: drift 25s linear infinite; }
+    .preview img {
+        animation: zoom-in .7s ease-out;
+        transition: transform .4s, filter .4s;
+    }
+    .offer { animation: offer-in .6s ease-out; }
+    .detail-grid li.reveal { animation-duration: .35s; }
+    .detail-grid li:nth-child(2), .related .col:nth-child(2) { animation-delay: 80ms; }
+    .detail-grid li:nth-child(3), .related .col:nth-child(3) { animation-delay: 160ms; }
+    #feedback:not(:empty) { animation: enter .4s ease-out; }
+    #add:has(+ #feedback:not(:empty)) { animation: bounce .3s ease-out; }
+    #count:not([hidden]) { animation: pop .3s ease-out; }
+    @media (hover: hover) {
+        .preview:hover img { transform: translateY(-4px) scale(1.025); filter: drop-shadow(0 12px 12px #0004); }
+        #add:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    }
+}
+@keyframes pop { 50% { transform: scale(1.25); } }
+@keyframes drift { to { transform: translate(22px, 22px); } }
+@keyframes zoom-in { from { opacity: 0; scale: .93; } }
+@keyframes offer-in { from { opacity: 0; transform: translateX(min(3vw, 24px)); } }
+@keyframes bounce { 50% { translate: 0 -5px; } }

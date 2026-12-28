@@ -1,0 +1,24 @@
+@media (min-width: 480px) {
+    main { --columns: 2; }
+}
+@media (min-width: 768px) {
+    .fives-community { --columns: 2; }
+}
+@media (min-width: 1024px) {
+    main, .fives-community { --columns: 3; }
+}
+@media (min-width: 1200px) {
+    main { --columns: 4; }
+}
+@media (max-width: 1023.98px) {
+    .hsoub-box { gap: 6px; }
+    .hsoub-logo { margin-right: auto; width: min(38vw, 144px); }
+    #open-menu { display: block; }
+    #menu-items, #menu-items .right { display: block; }
+    .hsoub-box > #menu-items { display: none; }
+    .icons { border-block: 1px solid #ffffff40; margin-top: 14px; }
+}
+@media (max-width: 767.98px) {
+    .footer .row, .footer ul { justify-content: center; text-align: center; }
+    .button { flex-direction: column-reverse; align-items: flex-start; }
+}

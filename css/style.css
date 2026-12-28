@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+
+* { box-sizing: border-box; padding: 0; margin: 0; }
+body {
+    background: var(--page);
+    color: var(--ink);
+    font: 1rem/1.5 Arial, sans-serif;
+    overflow-wrap: anywhere;
+}
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+button, select { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.container { width: min(1160px, 92%); margin-inline: auto; }
+section { padding-block: clamp(32px, 5vw, 76px); }
+.services, .fives-community, .footer { background: var(--surface); }
+.services, .email-marketing { border-bottom: 2px solid var(--line); }
+
+/* Navigation */
+.navbar, dialog { background: var(--nav); color: white; }
+.navbar :focus-visible { outline-color: white; }
+.hsoub-box, #menu-items, .navbar ul, dialog header, .button, .footer .row, .footer ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.hsoub-box { min-height: 60px; gap: 16px; max-width: 1100px; margin: auto; }
+#menu-items { flex: 1; }
+.navbar li a { display: block; padding: 18px 10px; font-size: 14px; }
+.icons li a { font-size: 18px; padding-block: 15px; }
+.navbar li:hover, .navbar button:hover { background: #ffffff24; }
+.hsoub-logo { color: white; font-size: 22px; font-weight: bold; text-decoration: none; }
+.navbar button { background: transparent; border: none; font-size: 24px; width: 44px; height: 44px; }
+.theme { display: flex; align-items: center; position: relative; }
+.theme span { position: absolute; left: 9px; pointer-events: none; font-size: 19px; }
+.theme select {
+    color-scheme: dark;
+    background: var(--nav);
+    border: 1px solid #ffffff70;
+    border-radius: 6px;
+    padding: 0 4px 0 32px;
+    height: 44px;
+    font-size: 14px;
+}
+#open-menu { display: none; }
+dialog {
+    margin-left: auto;
+    width: min(320px, 90vw);
+    height: 100%;
+    max-height: none;
+    padding: 16px;
+    border: 0;
+}
+dialog::backdrop { background: #0008; }
+body:has(dialog[open]) { overflow: hidden; }
+
+/* Category tiles */
+h1 {
+    text-align: center;
+    font: 500 clamp(1.4rem, 2.4vw, 1.875rem)/1.4 Poppins, Arial, sans-serif;
+    margin-bottom: clamp(24px, 3vw, 40px);
+}
+.services .row, .listing .row:not(.button), .fives-community .row {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
+    gap: clamp(14px, 1.6vw, 24px);
+}
+.services .col {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 277 / 177;
+    overflow: hidden;
+    background: #333;
+}
+.services img, .services .col::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.services .col::after { content: ''; background: linear-gradient(#0003, #0008 50%, #111c); }
+.services h2 {
+    z-index: 1;
+    padding: 10px;
+    color: white;
+    text-align: center;
+    font-size: clamp(1.3rem, 2.1vw, 1.875rem);
+    font-weight: 500;
+    line-height: 1.15;
+    text-shadow: 0 1px 4px #000a;
+}
+
+/* Service listings */
+.listing { padding-block: clamp(26px, 3vw, 44px); }
+.button { gap: 16px; margin-bottom: 28px; }
+.button h2 { font-size: clamp(1.3rem, 2.4vw, 1.875rem); font-weight: 500; }
+.view-all {
+    flex: none;
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    padding: 9px 15px;
+    color: var(--link);
+    font-size: clamp(1rem, 1.6vw, 1.35rem);
+    font-weight: 600;
+}
+.view-all:hover { background: var(--link); color: var(--surface); }
+.listing .col { background: var(--surface); }
+.listing img {
+    width: 100%;
+    aspect-ratio: 270 / 195;
+    object-fit: contain;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-position: center;
+}
+.listing h3 { padding: 16px 12px; font: bold 1.17rem/1.35 Georgia, serif; }
+.fives-community li a:hover, .footer li a:hover { color: var(--link); }
+
+/* Community and footer */
+.fives-community .row { row-gap: 36px; }
+.fives-community h3 { margin-bottom: 12px; font-size: 1.4rem; }
+.fives-community ul { margin-bottom: 24px; }
+.fives-community li, .footer { font: 1.125rem/1.45 Georgia, serif; }
+.fives-community li { margin-bottom: 9px; }
+.follow i, .follow svg { box-sizing: border-box; width: 44px; height: 44px; padding: 12px; color: white; border-radius: 50%; text-align: center; }
+.fa-twitter { background: #1da1f2; }
+.fa-facebook { background: #4267b2; }
+.payment img { width: 220px; background: white; border-radius: 4px; }
+.footer { padding-bottom: 50px; }
+.footer .row, .footer ul { flex-wrap: wrap; gap: 14px 24px; }
+
+a { color: inherit; text-decoration: none; }
+.follow a { display: inline-block; border-radius: 50%; }
+.footer a, .fives-community li a { display: inline-block; padding-block: 4px; }
+.footer a:hover, .fives-community li a:hover { text-decoration: underline; }
+.services .col:focus-visible { outline-offset: 3px; }
+#categories:focus { outline: none; }
