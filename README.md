@@ -2,6 +2,8 @@
 
 A responsive, interactive frontend prototype inspired by Khamsat. The project recreates a service marketplace experience using HTML, CSS, and vanilla JavaScript, with a focus on responsive layout, DOM manipulation, and browser-side state management.
 
+**Live Demo:** [View the website](https://abood166.github.io/Service_Marketplace_FrontEnd/)
+
 ## Features
 
 - **Responsive layout:** CSS Grid, Flexbox, and media queries adapt the interface to mobile, tablet, and desktop screens.
